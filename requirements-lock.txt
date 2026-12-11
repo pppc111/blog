@@ -1,0 +1,5 @@
+# Actual environment used for test-results.json (Python 3.14.6, Windows)
+Django==5.2.20
+asgiref==3.13.0
+sqlparse==0.6.1
+tzdata==2026.6
