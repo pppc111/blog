@@ -1,0 +1,57 @@
+{% extends 'blogs/base.html' %}
+{% load static %}
+
+{% block content %}
+  <div class="container home">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-copy">
+        <p class="hero-tag"><span class="hero-tag-line" aria-hidden="true"></span>个人博客</p>
+        <h1 id="site-title">折页<span>笔记</span></h1>
+        <div class="hero-intro">
+          <h2>你好，我是{{ blog_author|default:"折页" }}</h2>
+          {% for line in blog_bio.splitlines %}
+            {% if line == '欢迎访问' %}
+              <h2 class="hero-welcome">{{ line }}</h2>
+            {% else %}
+              <p>{{ line }}</p>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <a class="button button-primary" href="#journal">浏览文章 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-image" src="{% static 'blogs/images/hero.jpg' %}" alt="" width="1600" height="1201" fetchpriority="high">
+      </div>
+    </section>
+    <section class="journal" id="journal" aria-labelledby="journal-title">
+      <header class="journal-header">
+        <h2 id="journal-title">所有文章</h2>
+        <p>按发布时间从新到旧</p>
+      </header>
+      {% for post in posts %}
+      <article class="post-row">
+        <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'Y-m-d' }}</time>
+        <div class="post-summary">
+          <h3><a href="{% url 'blogs:post_detail' post.pk %}">{{ post.title }}</a></h3>
+          <p>{{ post.text|truncatechars:100 }}</p>
+        </div>
+        <div class="post-attribution">
+          <span class="post-arrow" aria-hidden="true">↗</span>
+          <span class="post-author{% if user.is_authenticated and user.pk == post.owner_id %} post-author-self{% endif %}">
+            {% if user.is_authenticated and user.pk == post.owner_id %}我{% else %}{{ post.owner.username }}{% endif %}
+          </span>
+        </div>
+      </article>
+      {% empty %}
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true"><span></span></span>
+        <div>
+          <h3>还没有文章</h3>
+          <p>{% if user.is_authenticated %}写下第一篇笔记，开启这里的文章归档。{% else %}文章发布后会显示在这里。{% endif %}</p>
+        </div>
+        {% if user.is_authenticated %}<a class="button button-outline" href="{% url 'blogs:new_post' %}">写文章 <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+  </div>
+{% endblock %}

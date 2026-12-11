@@ -1,0 +1,23 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ post.title }} · 折页笔记{% endblock %}
+{% block content %}
+  <div class="container reading-page">
+    <div class="reading-width">
+      <a class="back-link" href="{% url 'blogs:index' %}#journal"><span aria-hidden="true">←</span> 所有文章</a>
+      <article class="post">
+        <header class="post-header">
+          <div class="post-meta">
+            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'Y-m-d H:i' }}</time>
+            <span>{{ post.owner.username }}</span>
+          </div>
+          <h1>{{ post.title }}</h1>
+        </header>
+        <div class="post-body">{{ post.text|linebreaks }}</div>
+        {% if user.is_authenticated and user.pk == post.owner_id %}
+        <div class="post-actions"><a class="button button-outline" href="{% url 'blogs:edit_post' post.pk %}">编辑文章 <span aria-hidden="true">↗</span></a></div>
+        {% endif %}
+      </article>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'blogs/base.html' %}
+{% load static %}
+
+{% block title %}注册 · 折页笔记{% endblock %}
+{% block content %}
+  <div class="container auth-page">
+    <div class="auth-layout">
+      <section class="auth-card" aria-labelledby="form-title">
+        <h1 id="form-title">创建账号</h1>
+        <p class="auth-intro">注册后就可以发布和编辑自己的文章。</p>
+        <form method="post">
+          {% csrf_token %}
+          {% include 'blogs/includes/form_fields.html' %}
+          <button class="button button-primary auth-submit" type="submit">
+            注册 <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p class="auth-switch">已有账号？<a href="{% url 'login' %}">去登录</a></p>
+      </section>
+      <div class="auth-art" aria-hidden="true">
+        <img src="{% static 'blogs/images/hero.jpg' %}" alt="">
+      </div>
+    </div>
+  </div>
+{% endblock %}

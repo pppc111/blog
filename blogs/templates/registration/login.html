@@ -1,0 +1,23 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}登录 · 折页笔记{% endblock %}
+{% block content %}
+  <div class="container inner-page">
+    <div class="reading-width reading-width-narrow">
+      <a class="back-link" href="{% url 'blogs:index' %}"><span aria-hidden="true">←</span> 返回首页</a>
+      <section class="form-panel" aria-labelledby="form-title">
+        <h1 id="form-title">登录</h1>
+        {% for message in messages %}<p class="auth-notice" role="status">{{ message }}</p>{% endfor %}
+        <form method="post">
+          {% csrf_token %}
+          {% include 'blogs/includes/form_fields.html' %}
+          <input type="hidden" name="next" value="{{ next }}">
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">登录 <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <p class="auth-switch">还没有账号？<a href="{% url 'register' %}">立即注册</a></p>
+      </section>
+    </div>
+  </div>
+{% endblock %}

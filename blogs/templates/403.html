@@ -1,0 +1,15 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}无权编辑 · 折页笔记{% endblock %}
+{% block content %}
+  <div class="container inner-page">
+    <div class="reading-width reading-width-narrow">
+      <section class="form-panel status-panel" aria-labelledby="status-title">
+        <p class="status-code">403</p>
+        <h1 id="status-title">无权编辑</h1>
+        <p>只有原作者可以编辑这篇文章。</p>
+        <a class="button button-outline" href="{% url 'blogs:index' %}"><span aria-hidden="true">←</span> 返回首页</a>
+      </section>
+    </div>
+  </div>
+{% endblock %}

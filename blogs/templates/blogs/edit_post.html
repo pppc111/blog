@@ -1,0 +1,20 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}编辑文章 · 折页笔记{% endblock %}
+{% block content %}
+  <div class="container inner-page">
+    <div class="reading-width">
+      <a class="back-link" href="{% url 'blogs:post_detail' post.pk %}"><span aria-hidden="true">←</span> 返回文章</a>
+      <section class="form-panel" aria-labelledby="form-title">
+        <h1 id="form-title">编辑文章</h1>
+        <form method="post">
+          {% csrf_token %}
+          {% include 'blogs/includes/form_fields.html' %}
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">保存修改 <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+{% endblock %}
